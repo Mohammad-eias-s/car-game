@@ -1,0 +1,62 @@
+{
+    "main_menu"  :  {
+        
+        "id" :0,
+        "title" : "القائمة الرئيسية" ,
+        "Y-position" : 100,
+        "items" : [
+    {
+        "id": 1,
+        "label": "بدء اللعب",
+        "action": "start_game()",
+        "target": "main_menu[id][1][items]",
+        "Y-position" : 200,
+        
+        "items" : [
+        {   "id" : 0 ,
+            "title" : "عدد اللاعبين" },
+        {
+
+            "id" : 1,
+            "label" : "لاعب واحد",
+            "action" : "navigate",
+            "target" : "player_cars_select_menu_for_1"
+        },
+        {
+            "id" : 2,
+            "label" : "لاعبين اثنين",
+            "action" : "navigate",
+            "target" : "player_cars_select_menu_for_2"
+        },
+        {
+            "id": 3,
+            "label": "العودة للقائمة الرئيسية",
+            "action": "navigate",
+            "target": "main_menu"
+        }
+             ]
+    },
+    {
+        "id": 2,
+        "label": "الإعدادات" ,
+        "action": "navigate",
+        "target": "settings_menu",
+        "Y-position" : 300
+    },
+    {
+        "id": 3,
+        "label": "خروج",
+        "action": "exit_game",
+        "target": null,
+        "Y-position" : 400
+      }]
+                
+
+
+
+
+
+
+}
+}
+
