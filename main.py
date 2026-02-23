@@ -76,79 +76,79 @@ def GAME(player_nem) :
                
  
                 
-def User_interfac() :
-    Start_M = False
-    Start_game_M = False
-    while True :
-        Scr.game_backgraond()
-        for event in pygame.event.get() :
+
+Start_M = False
+Start_game_M = False
+while True :
+    Scr.game_backgraond()
+    for event in pygame.event.get() :
+        
+        if event.type == pygame.QUIT :
+            pygame.quit()
+            exit()
+
+        if event.type == pygame.MOUSEBUTTONUP :
+
+            if Tx.Start_Menu[0][1].collidepoint(event.pos) :
+                Start_M = True
+                Tx.De_Ac_Vi_list(Tx.Active_list,Tx.Start_game_Menu,Tx.Start_game_Menu)
+                
             
-            if event.type == pygame.QUIT :
+            elif Tx.Start_Menu[-1][1].collidepoint(event.pos) :
+                
                 pygame.quit()
                 exit()
-
-            if event.type == pygame.MOUSEBUTTONUP :
-
-                if Tx.Start_Menu[0][1].collidepoint(event.pos) :
-                    Start_M = True
-                    Tx.De_Ac_Vi_list(Tx.Active_list,Tx.Start_game_Menu,Tx.Start_game_Menu)
-                    
+            elif Start_M :
+                if Tx.Start_game_Menu[0][1].collidepoint(event.pos) :
+                    players.append(car) 
+                    car.View_player_cars_list = True
+                    car.Number_of_active_player = 1
+                    Tx.Deactivate(Tx.Active_list)
+                    Start_game_M = "player"
                 
-                elif Tx.Start_Menu[-1][1].collidepoint(event.pos) :
+                elif Tx.Start_game_Menu[1][1].collidepoint(event.pos) :
                     
-                    pygame.quit()
-                    exit()
-                elif Start_M :
-                    if Tx.Start_game_Menu[0][1].collidepoint(event.pos) :
-                        players.append(car) 
-                        car.View_player_cars_list = True
-                        car.Number_of_active_player = 1
-                        Tx.Deactivate(Tx.Active_list)
-                        Start_game_M = "player"
-                    
-                    elif Tx.Start_game_Menu[1][1].collidepoint(event.pos) :
-                        
-                        car.View_player_cars_list = True
-                        car_2.View_player_cars_list = True
-                        car.Set_list_cars()
-                        car_2.Set_list_cars()
-                        
-                        car.Number_of_active_player = 2
-                        
-                        Tx.Deactivate(Tx.Active_list)
-                        Start_game_M = "Two_player"
-                        players.append(car) 
-                        players.append(car_2) 
-                if Start_game_M == "player" :
-                    
+                    car.View_player_cars_list = True
+                    car_2.View_player_cars_list = True
                     car.Set_list_cars()
-                    car.chosse_player_car(event)
+                    car_2.Set_list_cars()
                     
-                    Tx.Deactivate(Tx.Active_list)        
-                            
-                    if car.player_choose_car :
-                        GAME(1)
-                            
-                        Start_M = False
-                        Start_game_M = False
+                    car.Number_of_active_player = 2
+                    
+                    Tx.Deactivate(Tx.Active_list)
+                    Start_game_M = "Two_player"
+                    players.append(car) 
+                    players.append(car_2) 
+            if Start_game_M == "player" :
                 
-                elif Start_game_M == "Two_player" :
-                    
-                    car.chosse_player_car(event)
-                    car_2.chosse_player_car(event)
-                    
-                    Tx.Deactivate(Tx.Active_list)        
-                            
-                    if car.player_choose_car and car_2.player_choose_car :
+                car.Set_list_cars()
+                car.chosse_player_car(event)
+                
+                Tx.Deactivate(Tx.Active_list)        
                         
-                        GAME(2)
-                    
-                        Start_M = False
-                        Start_game_M = False
+                if car.player_choose_car :
+                    GAME(1)
+                        
+                    Start_M = False
+                    Start_game_M = False
+            
+            elif Start_game_M == "Two_player" :
                 
-        car.View_player_cars_list_on_screen()
-        car_2.View_player_cars_list_on_screen()
+                car.chosse_player_car(event)
+                car_2.chosse_player_car(event)
+                
+                Tx.Deactivate(Tx.Active_list)        
+                        
+                if car.player_choose_car and car_2.player_choose_car :
+                    
+                    GAME(2)
+                
+                    Start_M = False
+                    Start_game_M = False
+            
+    car.View_player_cars_list_on_screen()
+    car_2.View_player_cars_list_on_screen()
 
-        Tx.View_Active_list()
-        clock.tick(20)
-        Scr.update()
+    Tx.View_Active_list()
+    clock.tick(20)
+    Scr.update()

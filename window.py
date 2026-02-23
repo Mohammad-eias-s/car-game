@@ -19,10 +19,11 @@ class Screen () :
         self.im = pygame.image
         self.Path = Path
         self.Scr.set_caption("لعبة السيارات")
-        self.pl = self.Scr.set_mode((1200,760))
+        self.pl = self.Scr.set_mode((1200,760), pygame.FULLSCREEN )
+    
         
-#       self.game_itams = []
-#       self.chosses()
+        self.game_itams = []
+#        self.chosses()
         self.bg = []
         self.loud_evre_b_graond()
         self.bg_n = 0
